@@ -1,12 +1,13 @@
 import express from 'express';
-import swaggerUi from 'swagger-ui-express';
-import { swaggerSpec } from './config/swagger.config.js';
 import { logger } from './config/logger.js';
 import productRoutes from './routes/product.routes.js';
 import userRoutes from './routes/user.routes.js';
+import orderRoutes from './routes/order.routes.js';
 import mockRoutes from './routes/mock.routes.js';
 import loggerRoutes from './routes/logger.routes.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './config/swagger.config.js';
 
 const app = express();
 
@@ -18,12 +19,12 @@ app.use((req, _res, next) => {
   next();
 });
 
-app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/orders', orderRoutes);
 app.use('/api/mocks', mockRoutes);
 app.use('/api/logger-test', loggerRoutes);
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use((req, res) => {
   logger.warning(`Ruta inexistente: ${req.method} ${req.originalUrl}`);
